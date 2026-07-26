@@ -1,6 +1,5 @@
 const socket = io();
 
-// DOM Elementleri
 const loginScreen = document.getElementById('login-screen');
 const chatScreen = document.getElementById('chat-screen');
 const usernameInput = document.getElementById('username-input');
@@ -13,16 +12,13 @@ const attachBtn = document.getElementById('attach-btn');
 const fileInput = document.getElementById('file-input');
 const contextMenu = document.getElementById('context-menu');
 
-// Durum Değişkenleri
 let myUsername = '';
 let myId = '';
 let replyingTo = null;
 let selectedMessage = null; 
 
-// Regex: Sadece büyük/küçük İngilizce ve Türkçe karakterler, 3-16 uzunluk.
 const nameRegex = /^[a-zA-ZçÇğĞıİöÖşŞüÜ]{3,16}$/;
 
-// --- GİRİŞ İŞLEMLERİ ---
 usernameInput.addEventListener('input', () => {
     if(nameRegex.test(usernameInput.value)) {
         errorMsg.style.opacity = '0';
@@ -48,7 +44,6 @@ joinBtn.addEventListener('click', () => {
     }
 });
 
-// --- MESAJ GÖNDERME ---
 function sendMessage(type = 'text', content, fileName = null) {
     if (!content) return;
     
@@ -69,7 +64,6 @@ sendBtn.addEventListener('click', () => {
     }
 });
 
-// --- DOSYA GÖNDERME ---
 attachBtn.addEventListener('click', () => fileInput.click());
 
 fileInput.addEventListener('change', (e) => {
@@ -89,7 +83,6 @@ fileInput.addEventListener('change', (e) => {
     fileInput.value = ''; 
 });
 
-// --- SOKET DİNLEYİCİLERİ ---
 socket.on('chat_message', (data) => {
     renderMessage(data);
     chatBox.scrollTop = chatBox.scrollHeight;
@@ -107,7 +100,6 @@ socket.on('edit_message', (data) => {
     }
 });
 
-// --- ARAYÜZ OLUŞTURMA & UZUN BASMA ---
 function renderMessage(data) {
     const isOwn = data.sender === myUsername;
     
@@ -161,7 +153,6 @@ function renderMessage(data) {
     bubble.addEventListener('touchmove', () => clearTimeout(pressTimer));
 }
 
-// --- CONTEXT MENU İŞLEMLERİ (TAŞMA KONTROLLÜ) ---
 function showContextMenu(event, msgData) {
     if(navigator.vibrate) navigator.vibrate(50);
     
@@ -175,7 +166,6 @@ function showContextMenu(event, msgData) {
     document.getElementById('menu-edit').style.display = (isOwn && isText) ? 'flex' : 'none';
     document.getElementById('menu-copy').style.display = isText ? 'flex' : 'none';
 
-    // Menüyü görünür yapıp ölçülerini alıyoruz
     contextMenu.classList.remove('hidden');
     
     const menuWidth = contextMenu.offsetWidth || 160;
@@ -186,12 +176,10 @@ function showContextMenu(event, msgData) {
     let posX = touch.clientX;
     let posY = touch.clientY;
     
-    // Sağdan taşıyorsa sola kaydır
     if (posX + menuWidth > windowWidth - 10) {
         posX = windowWidth - menuWidth - 10;
     }
     
-    // Alttan taşıyorsa yukarı kaydır
     if (posY + menuHeight > windowHeight - 10) {
         posY = posY - menuHeight - 10;
     }
