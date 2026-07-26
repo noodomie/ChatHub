@@ -13,10 +13,10 @@
     <div id="login-screen" class="screen active">
         <div class="login-box">
             <h1>ChatHub</h1>
-            <p>Gerçek zamanlı sohbete katıl</p>
+            <p>Real-Time Global Chat</p>
             <input type="text" id="username-input" placeholder="Kullanıcı Adı" autocomplete="off">
-            <span id="error-msg" class="error">Sadece harf. Min 3, Max 16 karakter.</span>
-            <button id="join-btn">Katıl</button>
+            <span id="error-msg" class="error">Hatalı Kullanıcı Adı</span>
+            <button id="join-btn">Join</button>
         </div>
     </div>
 
@@ -45,20 +45,20 @@
 
     <!-- Uzun Basma (Context) Menüsü -->
     <div id="context-menu" class="hidden">
-        <div class="menu-item" id="menu-reply"><i class="fas fa-reply"></i> Yanıtla</div>
-        <div class="menu-item" id="menu-copy"><i class="fas fa-copy"></i> Kopyala</div>
-        <div class="menu-item" id="menu-edit"><i class="fas fa-pen"></i> Düzenle</div>
-        <div class="menu-item delete" id="menu-delete"><i class="fas fa-trash"></i> Sil</div>
+        <div class="menu-item" id="menu-reply"><i class="fas fa-reply"></i> Reply</div>
+        <div class="menu-item" id="menu-copy"><i class="fas fa-copy"></i> Copy</div>
+        <div class="menu-item" id="menu-edit"><i class="fas fa-pen"></i> Edit</div>
+        <div class="menu-item delete" id="menu-delete"><i class="fas fa-trash"></i> Delete</div>
     </div>
 
     <!-- Edit Modal -->
     <div id="edit-modal" class="hidden">
         <div class="modal-content">
-            <h3>Mesajı Düzenle</h3>
+            <h3>Edit Message</h3>
             <input type="text" id="edit-input">
             <div class="modal-actions">
-                <button id="cancel-edit">İptal</button>
-                <button id="save-edit">Kaydet</button>
+                <button id="cancel-edit">Cancel</button>
+                <button id="save-edit">Save</button>
             </div>
         </div>
     </div>
