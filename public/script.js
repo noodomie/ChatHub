@@ -86,7 +86,7 @@ fileInput.addEventListener('change', (e) => {
         sendMessage(type, base64Data, file.name);
     };
     reader.readAsDataURL(file);
-    fileInput.value = ''; // Inputu temizle
+    fileInput.value = ''; 
 });
 
 // --- SOKET DİNLEYİCİLERİ ---
@@ -115,7 +115,6 @@ function renderMessage(data) {
     wrapper.className = `message-wrapper ${isOwn ? 'own' : 'other'}`;
     wrapper.id = `msg-${data.id}`;
     
-    // Verileri elemente gömüyoruz (Context Menu için)
     wrapper.dataset.id = data.id;
     wrapper.dataset.sender = data.sender;
     wrapper.dataset.type = data.type;
@@ -123,12 +122,10 @@ function renderMessage(data) {
 
     let htmlContent = '';
     
-    // Gönderen ismi
     if(!isOwn) htmlContent += `<div class="sender-name">${data.sender}</div>`;
     
     htmlContent += `<div class="message-bubble" id="bubble-${data.id}">`;
     
-    // Yanıtlanan mesaj varsa
     if(data.replyTo) {
         htmlContent += `<div class="replied-to">
             <strong>${data.replyTo.sender}</strong><br>
@@ -136,7 +133,6 @@ function renderMessage(data) {
         </div>`;
     }
 
-    // İçerik Tipi
     if(data.type === 'text') {
         htmlContent += `<span id="text-${data.id}">${data.content}</span>`;
         wrapper.dataset.textContent = data.content;
@@ -152,33 +148,26 @@ function renderMessage(data) {
     wrapper.innerHTML = htmlContent;
     chatBox.appendChild(wrapper);
 
-    // Uzun basma (Long Press) olaylarını ekleme
     const bubble = wrapper.querySelector('.message-bubble');
     let pressTimer;
 
     bubble.addEventListener('touchstart', (e) => {
         pressTimer = window.setTimeout(() => {
             showContextMenu(e, wrapper.dataset);
-        }, 500); // 500ms basılı tutulursa menü açılır
+        }, 500); 
     });
 
     bubble.addEventListener('touchend', () => clearTimeout(pressTimer));
     bubble.addEventListener('touchmove', () => clearTimeout(pressTimer));
 }
 
-// --- CONTEXT MENU İŞLEMLERİ ---
+// --- CONTEXT MENU İŞLEMLERİ (TAŞMA KONTROLLÜ) ---
 function showContextMenu(event, msgData) {
-    // Telefonun titreşimi (Destekleyen cihazlarda çalışır)
     if(navigator.vibrate) navigator.vibrate(50);
     
     selectedMessage = msgData;
     const touch = event.touches[0];
     
-    // Menüyü parmağın olduğu yere konumlandır
-    contextMenu.style.left = `${touch.clientX}px`;
-    contextMenu.style.top = `${touch.clientY}px`;
-    
-    // Kendi mesajımızsa Sil/Düzenle göster, değilse gizle
     const isOwn = msgData.isOwn === 'true';
     const isText = msgData.type === 'text';
 
@@ -186,12 +175,36 @@ function showContextMenu(event, msgData) {
     document.getElementById('menu-edit').style.display = (isOwn && isText) ? 'flex' : 'none';
     document.getElementById('menu-copy').style.display = isText ? 'flex' : 'none';
 
+    // Menüyü görünür yapıp ölçülerini alıyoruz
     contextMenu.classList.remove('hidden');
-    // Kısa bir gecikme ile animasyon class'ını ekle
+    
+    const menuWidth = contextMenu.offsetWidth || 160;
+    const menuHeight = contextMenu.offsetHeight || 200;
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+    
+    let posX = touch.clientX;
+    let posY = touch.clientY;
+    
+    // Sağdan taşıyorsa sola kaydır
+    if (posX + menuWidth > windowWidth - 10) {
+        posX = windowWidth - menuWidth - 10;
+    }
+    
+    // Alttan taşıyorsa yukarı kaydır
+    if (posY + menuHeight > windowHeight - 10) {
+        posY = posY - menuHeight - 10;
+    }
+    
+    if (posX < 10) posX = 10;
+    if (posY < 10) posY = 10;
+
+    contextMenu.style.left = `${posX}px`;
+    contextMenu.style.top = `${posY}px`;
+    
     setTimeout(() => contextMenu.classList.add('show'), 10);
 }
 
-// Menüyü kapatmak için ekrana tıklama
 document.addEventListener('touchstart', (e) => {
     if(!contextMenu.contains(e.target) && !e.target.closest('.message-bubble')) {
         contextMenu.classList.remove('show');
@@ -199,7 +212,6 @@ document.addEventListener('touchstart', (e) => {
     }
 });
 
-// Menü Butonları Tıklama Olayları
 document.getElementById('menu-copy').addEventListener('click', () => {
     if(selectedMessage && selectedMessage.textContent) {
         navigator.clipboard.writeText(selectedMessage.textContent);
@@ -217,7 +229,6 @@ document.getElementById('menu-reply').addEventListener('click', () => {
         sender: selectedMessage.sender,
         content: selectedMessage.type === 'text' ? selectedMessage.textContent : `[${selectedMessage.type.toUpperCase()}]`
     };
-    // Yanıt arayüzünü inputun üzerinde gösterebilirsin (basitlik için inputun placeholder'ını değiştirelim)
     messageInput.placeholder = `${selectedMessage.sender} kullanıcısına yanıt veriliyor...`;
     contextMenu.classList.remove('show');
     messageInput.focus();
