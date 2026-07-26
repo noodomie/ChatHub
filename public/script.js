@@ -103,7 +103,7 @@ socket.on('delete_message', (id) => {
 socket.on('edit_message', (data) => {
     const textElement = document.getElementById(`text-${data.id}`);
     if(textElement) {
-        textElement.innerText = data.newContent + ' (Düzenlendi)';
+        textElement.innerText = data.newContent + ' Edited';
     }
 });
 
@@ -229,13 +229,13 @@ document.getElementById('menu-reply').addEventListener('click', () => {
         sender: selectedMessage.sender,
         content: selectedMessage.type === 'text' ? selectedMessage.textContent : `[${selectedMessage.type.toUpperCase()}]`
     };
-    messageInput.placeholder = `${selectedMessage.sender} kullanıcısına yanıt veriliyor...`;
+    messageInput.placeholder = `Reply to ${selectedMessage.sender}`;
     contextMenu.classList.remove('show');
     messageInput.focus();
 });
 
 document.getElementById('menu-edit').addEventListener('click', () => {
-    const newText = prompt('Mesajı düzenle:', selectedMessage.textContent);
+    const newText = prompt('Edit Message', selectedMessage.textContent);
     if(newText && newText !== selectedMessage.textContent) {
         socket.emit('edit_message', { id: selectedMessage.id, newContent: newText });
     }
@@ -244,5 +244,5 @@ document.getElementById('menu-edit').addEventListener('click', () => {
 
 function cancelReply() {
     replyingTo = null;
-    messageInput.placeholder = "Mesaj yaz...";
+    messageInput.placeholder = "Message";
 }
