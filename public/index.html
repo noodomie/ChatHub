@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -9,7 +9,6 @@
 </head>
 <body>
 
-    <!-- Giriş Ekranı -->
     <div id="login-screen" class="screen active">
         <div class="login-box">
             <h1>ChatHub</h1>
@@ -20,7 +19,6 @@
         </div>
     </div>
 
-    <!-- Sohbet Ekranı -->
     <div id="chat-screen" class="screen">
         <header>
             <h2>ChatHub</h2>
@@ -28,7 +26,6 @@
         
         <main id="chat-box"></main>
         
-        <!-- Yanıtlanan Mesaj Önizlemesi -->
         <div id="reply-preview" class="hidden">
             <span id="reply-user"></span>
             <p id="reply-text"></p>
@@ -38,12 +35,11 @@
         <footer>
             <input type="file" id="file-input" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx,.zip">
             <button id="attach-btn"><i class="fas fa-paperclip"></i></button>
-            <input type="text" id="message-input" placeholder="Mesaj yaz..." autocomplete="off">
+            <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
             <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
         </footer>
     </div>
 
-    <!-- Uzun Basma (Context) Menüsü -->
     <div id="context-menu" class="hidden">
         <div class="menu-item" id="menu-reply"><i class="fas fa-reply"></i> Reply</div>
         <div class="menu-item" id="menu-copy"><i class="fas fa-copy"></i> Copy</div>
@@ -51,7 +47,6 @@
         <div class="menu-item delete" id="menu-delete"><i class="fas fa-trash"></i> Delete</div>
     </div>
 
-    <!-- Edit Modal -->
     <div id="edit-modal" class="hidden">
         <div class="modal-content">
             <h3>Edit Message</h3>
